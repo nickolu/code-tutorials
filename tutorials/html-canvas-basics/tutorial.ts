@@ -234,14 +234,210 @@ ctx.fillRect(240, 190, 80, 80);`
     },
 
     {
+      id: 'drawing-circles',
+      title: 'Drawing Circles and Paths',
+      order: 5,
+      content: {
+        type: 'mdx',
+        text: `# Drawing Circles and Paths
+
+So far we've only drawn rectangles. To draw circles and custom shapes, we need to use paths.
+
+## Path Methods
+- \`ctx.beginPath()\` - starts a new path
+- \`ctx.arc(x, y, radius, startAngle, endAngle)\` - creates a circular arc
+- \`ctx.fill()\` - fills the path
+- \`ctx.stroke()\` - outlines the path
+
+## Drawing a Circle
+To draw a complete circle, use angles from 0 to 2π (2 * Math.PI):
+\`\`\`javascript
+ctx.beginPath();
+ctx.arc(100, 100, 50, 0, 2 * Math.PI);
+ctx.fill();
+\`\`\`
+
+## Your Task
+Draw three circles to make a simple face:
+1. A yellow circle (head) at (200, 150) with radius 80
+2. Two small black circles (eyes) at (175, 130) and (225, 130), each with radius 8
+3. Draw a smile by creating an arc from angle 0.2 to 3.0 at (200, 170) with radius 40 (use stroke instead of fill)`
+      },
+      initialCode: {
+        html: '<canvas id="myCanvas" width="400" height="300"></canvas>',
+        css: 'canvas { border: 2px solid #333; display: block; margin: 20px auto; background: #f0f0f0; }',
+        javascript: `const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+
+// Draw yellow head
+
+// Draw left eye
+
+// Draw right eye
+
+// Draw smile
+`
+      },
+      solutionCode: {
+        javascript: `const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+
+// Draw yellow head
+ctx.fillStyle = '#FFD700';
+ctx.beginPath();
+ctx.arc(200, 150, 80, 0, 2 * Math.PI);
+ctx.fill();
+
+// Draw left eye
+ctx.fillStyle = 'black';
+ctx.beginPath();
+ctx.arc(175, 130, 8, 0, 2 * Math.PI);
+ctx.fill();
+
+// Draw right eye
+ctx.beginPath();
+ctx.arc(225, 130, 8, 0, 2 * Math.PI);
+ctx.fill();
+
+// Draw smile
+ctx.strokeStyle = 'black';
+ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.arc(200, 170, 40, 0.2, 3.0);
+ctx.stroke();`
+      },
+      hints: [
+        'Always call beginPath() before starting a new shape',
+        'For a full circle, use 0 to 2 * Math.PI as the angles',
+        'Remember to call fill() or stroke() after creating the arc to actually draw it'
+      ],
+      codeExecutionMode: 'html-preview'
+    },
+
+    {
+      id: 'updating-canvas',
+      title: 'Clearing and Redrawing',
+      order: 6,
+      content: {
+        type: 'mdx',
+        text: `# Clearing and Redrawing the Canvas
+
+Before we create smooth animations, let's understand the basic concept: clear the canvas and redraw at a new position.
+
+## The Core Animation Concept
+\`\`\`javascript
+// Step 1: Clear the canvas
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+// Step 2: Update the position
+x = x + 50;
+
+// Step 3: Draw at the new position
+ctx.fillRect(x, y, 50, 50);
+\`\`\`
+
+## Using setTimeout
+We can use \`setTimeout\` to delay actions:
+\`\`\`javascript
+setTimeout(() => {
+  // This code runs after 1 second
+}, 1000);
+\`\`\`
+
+## Your Task
+Create a circle that moves in steps across the canvas:
+1. Start with a blue circle at x = 50
+2. After 1 second, clear the canvas and redraw it at x = 150
+3. After another second, redraw it at x = 250
+4. After another second, redraw it at x = 350
+
+Hint: Use nested \`setTimeout\` calls or call a function that sets up the next timeout.`
+      },
+      initialCode: {
+        html: '<canvas id="myCanvas" width="400" height="300"></canvas>',
+        css: 'canvas { border: 2px solid #333; display: block; margin: 20px auto; background: #f5f5f5; }',
+        javascript: `const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+
+const y = 150;
+const radius = 30;
+
+function drawCircle(x) {
+  // Clear the canvas
+  ctx.clearRect(0, 0, 400, 300);
+
+  // Draw circle at x position
+  ctx.fillStyle = '#007bff';
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+// Draw at position 1
+drawCircle(50);
+
+// After 1 second, draw at position 2
+
+
+// After 2 seconds total, draw at position 3
+
+
+// After 3 seconds total, draw at position 4
+`
+      },
+      solutionCode: {
+        javascript: `const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+
+const y = 150;
+const radius = 30;
+
+function drawCircle(x) {
+  // Clear the canvas
+  ctx.clearRect(0, 0, 400, 300);
+
+  // Draw circle at x position
+  ctx.fillStyle = '#007bff';
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+// Draw at position 1
+drawCircle(50);
+
+// After 1 second, draw at position 2
+setTimeout(() => {
+  drawCircle(150);
+}, 1000);
+
+// After 2 seconds total, draw at position 3
+setTimeout(() => {
+  drawCircle(250);
+}, 2000);
+
+// After 3 seconds total, draw at position 4
+setTimeout(() => {
+  drawCircle(350);
+}, 3000);`
+      },
+      hints: [
+        'Use setTimeout with 1000ms (1 second), 2000ms (2 seconds), and 3000ms (3 seconds)',
+        'Call drawCircle() inside each setTimeout with different x values',
+        'The clearRect happens inside drawCircle, so you just need to call drawCircle with the new x position'
+      ],
+      codeExecutionMode: 'html-preview'
+    },
+
+    {
       id: 'canvas-animation',
       title: 'Simple Animation',
-      order: 5,
+      order: 7,
       content: {
         type: 'mdx',
         text: `# Creating Simple Animations
 
-Animations work by repeatedly clearing and redrawing the canvas.
+Now that you can draw shapes, let's make them move! Animations work by repeatedly clearing and redrawing the canvas.
 
 ## Animation Pattern
 \`\`\`javascript
@@ -260,10 +456,17 @@ function animate() {
 }
 \`\`\`
 
-## Your Task
-Create a rectangle that moves from left to right across the canvas. When it reaches the right edge, reset it to the left.
+## requestAnimationFrame
+This browser method calls your function before the next repaint (usually 60 times per second). It's the standard way to create smooth animations.
 
-The console will show the current x position as it animates.`
+## Your Task
+Create a circle that bounces back and forth horizontally across the canvas.
+
+The circle should:
+- Start at x = 50
+- Move right until it hits x = 350
+- Then reverse and move left
+- Bounce back and forth continuously`
       },
       initialCode: {
         html: '<canvas id="myCanvas" width="400" height="300"></canvas>',
@@ -271,32 +474,51 @@ The console will show the current x position as it animates.`
         javascript: `const canvas = document.getElementById('myCanvas');
 const ctx = canvas.getContext('2d');
 
-let x = 0;
-const y = 130;
-const width = 50;
-const height = 50;
-const speed = 2;
+let x = 50;
+const y = 150;
+const radius = 25;
+let speedX = 3;
+
+function animate() {
+  // Clear the canvas
+
+  // Update position and check boundaries
+
+  // Draw the circle
+
+  // Continue animation
+  requestAnimationFrame(animate);
+}
+
+// Start the animation
+animate();`
+      },
+      solutionCode: {
+        javascript: `const canvas = document.getElementById('myCanvas');
+const ctx = canvas.getContext('2d');
+
+let x = 50;
+const y = 150;
+const radius = 25;
+let speedX = 3;
 
 function animate() {
   // Clear the canvas
   ctx.clearRect(0, 0, 400, 300);
 
   // Update position
-  x += speed;
+  x += speedX;
 
-  // Reset when reaching the edge
-  if (x > 400) {
-    x = -width;
+  // Check boundaries and reverse direction
+  if (x + radius > 400 || x - radius < 0) {
+    speedX = -speedX;
   }
 
-  // Draw the rectangle
+  // Draw the circle
   ctx.fillStyle = '#007bff';
-  ctx.fillRect(x, y, width, height);
-
-  // Log position (optional)
-  if (Math.floor(x) % 50 === 0) {
-    console.log('Position:', Math.floor(x));
-  }
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
 
   // Continue animation
   requestAnimationFrame(animate);
@@ -306,9 +528,9 @@ function animate() {
 animate();`
       },
       hints: [
-        'Use requestAnimationFrame to create smooth animations',
-        'Clear the canvas at the start of each frame with clearRect',
-        'Reset the position when x > canvas.width'
+        'Clear the canvas with clearRect(0, 0, 400, 300) at the start of each frame',
+        'Check if x + radius > 400 or x - radius < 0 to detect edges',
+        'Reverse direction by multiplying speedX by -1 (or speedX = -speedX)'
       ],
       codeExecutionMode: 'html-preview'
     }
